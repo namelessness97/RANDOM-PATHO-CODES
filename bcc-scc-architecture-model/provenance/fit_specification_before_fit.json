@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-31",
+  "status": "All-data research refit after initial pilot; no new validation claims",
+  "model": "M1 architecture model",
+  "features": [
+    "log_area",
+    "log_global_circularity",
+    "log_qshape",
+    "fragmentation"
+  ],
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "cross_validation": "five-fold StratifiedGroupKFold for tuning only",
+  "seed": 20261031,
+  "selection": "minimum mean validation log loss",
+  "imputation": "training-fold median",
+  "scaling": "training-fold StandardScaler",
+  "classifier": "L2 logistic regression, class_weight=None, max_iter=3000",
+  "refit": "all200 after choosing C",
+  "resubstitution_accuracy_reporting": false,
+  "input_domain": "manual_annotation",
+  "prediction_task": "conditional BCC versus SCC section classification",
+  "image_model_trained": false,
+  "clinical_validation_established": false,
+  "demo_selection": "lexicographically first strict-palette single-carcinoma-code and non-frame-contact section per diagnosis; not selected by prediction"
+}

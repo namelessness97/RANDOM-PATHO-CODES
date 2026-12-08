@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this software release and the source dataset when using this model."
+type: software
+title: "BCC/SCC Interpretable Architecture Model"
+version: 1.0.0
+url: "https://github.com/namelessness97/RANDOM-PATHO-CODES/tree/main/bcc-scc-architecture-model"
+repository-code: "https://github.com/namelessness97/RANDOM-PATHO-CODES"
+date-released: 2026-12-08
+license: MIT
+authors:
+  - family-names: Das
+    given-names: Sayandeep K.
+abstract: >-
+  A reproducible mathematical and logistic-regression model for conditional
+  BCC-versus-SCC classification from manual tissue annotations, with separate
+  measurements of peritumoral inflammatory regions and tissue coverage.
+keywords:
+  - computational pathology
+  - dermatopathology
+  - basal cell carcinoma
+  - squamous cell carcinoma
+  - tumour architecture
+  - inflammation

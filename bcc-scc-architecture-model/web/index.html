@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline research calculator for the frozen BCC–SCC manual-annotation architecture model. Four features, transparent arithmetic, no uploads.">
+  <meta name="referrer" content="no-referrer">
+  <title>BCC–SCC architecture model · Research calculator</title>
+  <style>
+    :root{color-scheme:light;--ink:#352a2b;--muted:#6f6163;--wine:#701f3e;--wine-dark:#4d1530;--cream:#f7f3ec;--paper:#fffdfa;--line:#e4d9d5;--pale:#f2e6e9;--warm:#a98e80;--focus:#a74e71}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}a{color:var(--wine);text-underline-offset:3px}button,input{font:inherit}button,a,input,summary{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus)}
+    .topbar{background:var(--wine);color:white;padding:17px max(24px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.topbar a{color:#fff;font-size:13px}
+    .wrap{max-width:1208px;margin:auto;padding:44px 24px 28px}.eyebrow{color:var(--wine);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}h1{font-size:clamp(28px,4.8vw,46px);line-height:1.13;letter-spacing:-.035em;margin:0 0 16px;max-width:830px}h2{font-size:20px;line-height:1.25;margin:0 0 13px}h3{font-size:15px;margin:0 0 8px}.intro{font-size:17px;color:var(--muted);max-width:780px;margin:0 0 22px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}.tag{padding:6px 11px;border:1px solid var(--line);border-radius:20px;font-size:12px;background:var(--paper)}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:27px}.step{color:var(--wine);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}.sub{font-size:13px;color:var(--muted);margin:0 0 22px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:21px 17px}label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}input{width:100%;border:1px solid #bca9ae;border-radius:7px;padding:11px 12px;background:white;color:var(--ink);font-variant-numeric:tabular-nums}input[aria-invalid=true]{border-color:#a92436;background:#fff5f4}.hint{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.45;min-height:32px}.formula{font-family:Arial,Helvetica,sans-serif;white-space:nowrap}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}button{cursor:pointer;border-radius:7px;border:1px solid var(--wine);padding:11px 15px;font-size:14px;font-weight:700;background:var(--wine);color:#fff}button:hover{background:var(--wine-dark)}button.secondary{background:transparent;color:var(--wine);border-color:#cab6be}button.secondary:hover{background:var(--pale)}button:disabled{cursor:not-allowed;opacity:.45}.examples{border-top:1px solid var(--line);margin-top:25px;padding-top:19px}.examples p{font-size:12px;color:var(--muted);margin:0 0 10px}.examples .buttons{display:flex;flex-wrap:wrap;gap:7px}.examples button{padding:7px 10px;font-size:11px;font-weight:400;border-color:var(--line);background:var(--cream);color:var(--wine)}.examples button:hover{background:var(--pale)}.error{color:#a92436;font-size:13px;margin:14px 0 0}.scorecard{border-top:5px solid var(--wine);padding-top:23px}.empty{padding:36px 0 22px;text-align:center;color:var(--muted);font-size:14px}.empty-symbol{font-size:38px;color:#b690a0;margin-bottom:12px;font-weight:700}
+    .score-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.score-name{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);font-weight:700}.score{font-size:65px;line-height:1.08;font-weight:700;letter-spacing:-.055em;color:var(--wine);margin:6px 0 9px;font-variant-numeric:tabular-nums}.score small{font-size:26px;letter-spacing:-.02em}.stamp{font-size:10px;padding:5px 8px;background:var(--pale);border-radius:4px;color:var(--wine);max-width:145px;text-align:center}.result-sub{font-size:12px;color:var(--muted);margin:0 0 16px}.meter{height:9px;background:#ded1ca;overflow:hidden;border-radius:5px}.meter-fill{height:100%;background:var(--wine);width:0}.meter-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:5px 0 22px}.contribution-title{border-top:1px solid var(--line);padding-top:18px;margin-bottom:9px}.contributions{width:100%;border-collapse:collapse;font-size:12px}.contributions th{text-align:left;color:var(--muted);font-weight:400;padding:5px 0 8px}.contributions td{padding:9px 0;border-top:1px solid #eee6e3}.contributions td:last-child,.contributions th:last-child{text-align:right;font-variant-numeric:tabular-nums}.term-name{width:48%}.term-bar{height:5px;position:relative;background:#eee7e3;border-radius:3px;width:100%;min-width:50px}.term-fill{display:block;position:absolute;top:0;bottom:0;background:var(--wine);border-radius:3px}.negative{background:#b69b8b}.total td{font-weight:700;border-top:1px solid #c9b6bd}.micro{font-size:11px;color:var(--muted);line-height:1.55;margin:14px 0 0}.notice{border-left:3px solid #b58c9b;padding-left:14px;font-size:12px;color:var(--muted);margin-top:21px}.notice strong{color:var(--ink)}
+    .lower{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.lower p,.lower li{font-size:13px;color:var(--muted)}.lower p:last-child{margin-bottom:0}.equation{background:var(--cream);padding:14px 16px;border-radius:7px;font-size:14px;line-height:1.7;overflow:auto}.equation b{color:var(--wine)}.lower ol{margin:12px 0 0;padding-left:21px}.lower li{margin-bottom:8px}details{margin-top:17px}summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--wine)}.constants{margin-top:10px;font-size:11px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.constants td,.constants th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.constants th:first-child,.constants td:first-child{text-align:left}.overflow{overflow-x:auto}.foot{font-size:11px;color:var(--muted);margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}.foot p{margin:0;max-width:780px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}code{font-size:.95em;overflow-wrap:anywhere}.noscript{margin:24px;padding:20px;background:#fff;border:2px solid var(--wine)}
+    @media(max-width:800px){.wrap{padding-top:30px}.grid,.lower{grid-template-columns:1fr}.card{padding:23px}.foot{display:block}.foot p+p{margin-top:12px}.score{font-size:58px}}
+    @media(max-width:430px){.fields{grid-template-columns:1fr}.hint{min-height:0}.topbar{padding:14px 20px}.brand{font-size:11px}.topbar a{font-size:11px}.wrap{padding-left:16px;padding-right:16px}.card{padding:20px}.score{font-size:52px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+    @media print{body{background:#fff}.topbar,.actions,.examples,.foot a{display:none}.wrap{padding:0}.card{break-inside:avoid;border-color:#bbb}.grid,.lower{gap:12px}.score{font-size:45px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Computational pathology · P6</div>
+    <a href="https://github.com/namelessness97/RANDOM-PATHO-CODES/tree/main/bcc-scc-architecture-model" target="_blank" rel="noopener noreferrer">Code &amp; documentation ↗</a>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Open research calculator</p>
+    <h1>BCC–SCC architecture model</h1>
+    <p class="intro">Explore how four tumour-envelope measurements combine into an interpretable SCC research score. Every contribution is visible.</p>
+    <div class="tags" aria-label="Model scope">
+      <span class="tag">Manual annotations</span>
+      <span class="tag">3.35 µm per pixel</span>
+      <span class="tag">Frozen logistic model M1</span>
+      <span class="tag">Runs locally · no data sent</span>
+    </div>
+    <noscript><p class="noscript">Enable JavaScript to use the calculator. All calculations run in this file; no network connection is required.</p></noscript>
+    <div class="grid">
+      <section class="card" aria-labelledby="inputs-heading">
+        <div class="step">01 / Measurements</div>
+        <h2 id="inputs-heading">Enter the four features</h2>
+        <p class="sub">Use values from the documented tumour-envelope extractor applied to manual annotation masks at <strong>3.35 µm/pixel</strong>. Values are entered before logarithmic transformation.</p>
+        <form id="feature-form" novalidate>
+          <div class="fields">
+            <div>
+              <label for="envelope_area_mm2">Envelope area <span aria-hidden="true">(mm²)</span></label>
+              <input id="envelope_area_mm2" name="envelope_area_mm2" type="number" inputmode="decimal" step="any" min="0" required aria-describedby="area-help" placeholder="e.g. 1.5">
+              <p class="hint" id="area-help">Total retained, hole-filled tumour-envelope area. Must be greater than zero.</p>
+            </div>
+            <div>
+              <label for="global_circularity">Global circularity <span aria-hidden="true">(C<sub>g</sub>)</span></label>
+              <input id="global_circularity" name="global_circularity" type="number" inputmode="decimal" step="any" min="0" required aria-describedby="circularity-help" placeholder="e.g. 0.15">
+              <p class="hint" id="circularity-help"><span class="formula">4πΣA<sub>k</sub> / (ΣP<sub>k</sub>)².</span> Positive, dimensionless.</p>
+            </div>
+            <div>
+              <label for="qshape">Contour ratio <span aria-hidden="true">(Q)</span></label>
+              <input id="qshape" name="qshape" type="number" inputmode="decimal" step="any" min="0" required aria-describedby="qshape-help" placeholder="e.g. 1.8">
+              <p class="hint" id="qshape-help"><span class="formula">ΣP<sub>k</sub> / (2√π Σ√A<sub>k</sub>).</span> Positive, dimensionless.</p>
+            </div>
+            <div>
+              <label for="fragmentation">Fragmentation <span aria-hidden="true">(F₁)</span></label>
+              <input id="fragmentation" name="fragmentation" type="number" inputmode="decimal" step="any" min="0" max="1" required aria-describedby="fragmentation-help" placeholder="e.g. 0.3">
+              <p class="hint" id="fragmentation-help"><span class="formula">1 − max(A<sub>k</sub>) / ΣA<sub>k</sub>.</span> A fraction from 0 to 1, not a percentage.</p>
+            </div>
+          </div>
+          <p class="error" id="input-error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit">Calculate research score</button>
+            <button type="button" class="secondary" id="clear-button">Clear</button>
+          </div>
+        </form>
+        <div class="examples">
+          <p><strong>Try a synthetic example</strong> · constructed geometry, no patient data</p>
+          <div class="buttons">
+            <button type="button" data-example="compact">Compact single envelope</button>
+            <button type="button" data-example="irregular">Irregular single envelope</button>
+            <button type="button" data-example="distributed">Three equal envelopes</button>
+          </div>
+        </div>
+        <div class="notice"><strong>Input scope.</strong> The calculator accepts measurements only. It does not read slides, generate segmentations, verify mask quality or identify the correct diagnosis. AI-generated masks and different image resolutions have not been validated for this fitted model.</div>
+      </section>
+
+      <section class="card scorecard" aria-labelledby="result-heading">
+        <div class="step">02 / Transparent result</div>
+        <h2 id="result-heading">Conditional research score</h2>
+        <div id="empty-result" class="empty">
+          <div class="empty-symbol" aria-hidden="true">Σ → p</div>
+          <p>Enter measurements or select a synthetic example<br>to inspect the model's calculation.</p>
+        </div>
+        <div id="computed-result" hidden>
+          <div class="score-head">
+            <div>
+              <div class="score-name">p(SCC | BCC or SCC)</div>
+              <div class="score"><span id="scc-percent">—</span><small>%</small></div>
+            </div>
+            <div class="stamp" id="result-source">User-entered features</div>
+          </div>
+          <p class="result-sub">Probability output of the fitted research classifier.<br>Not a validated clinical risk estimate.</p>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="score-meter"></div></div>
+          <div class="meter-labels"><span id="bcc-complement">p(BCC): —</span><span id="research-side">Fixed threshold: 0.5</span></div>
+          <h3 class="contribution-title">How the score was formed</h3>
+          <table class="contributions">
+            <caption class="visually-hidden">Additive contributions to the SCC log-odds</caption>
+            <thead><tr><th scope="col">Term</th><th scope="col"><span class="visually-hidden">Signed bar</span></th><th scope="col">Log-odds</th></tr></thead>
+            <tbody id="contribution-rows"></tbody>
+            <tfoot><tr class="total"><td colspan="2">Total linear predictor, η</td><td id="total-logit">—</td></tr></tfoot>
+          </table>
+          <p class="micro">Positive terms increase the SCC score; negative terms decrease it. Contributions are relative to training centring. The descriptors are related, so these terms do not represent causal effects.</p>
+          <div class="actions"><button class="secondary" id="download-button" type="button" disabled>Download result JSON</button></div>
+        </div>
+        <p id="result-announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+        <div class="notice"><strong>Research use.</strong> This is the all-data refit for arithmetic demonstration and research reuse. It is not an independently validated diagnostic system. The conference accuracy results come from separate out-of-fold predictions, not this calculator.</div>
+      </section>
+    </div>
+
+    <div class="lower">
+      <section class="card" aria-labelledby="math-heading">
+        <h2 id="math-heading">The calculation</h2>
+        <div class="equation">
+          x = [ln(A), ln(C<sub>g</sub>), ln(Q), F₁]<br>
+          z<sub>j</sub> = (x<sub>j</sub> − μ<sub>j</sub>) / σ<sub>j</sub><br>
+          <b>η = β₀ + Σ β<sub>j</sub>z<sub>j</sub></b><br>
+          p(SCC) = 1 / [1 + exp(−η)]
+        </div>
+        <p>The intercept, centring values, scales and coefficients are frozen. The calculator does not fit or update the model. A stable sigmoid avoids overflow for very large positive or negative log-odds.</p>
+        <details>
+          <summary>Inspect the fitted parameters</summary>
+          <div class="overflow">
+            <table class="constants">
+              <thead><tr><th>Feature</th><th>Mean μ</th><th>Scale σ</th><th>Coefficient β</th></tr></thead>
+              <tbody id="parameter-rows"></tbody>
+            </table>
+          </div>
+          <p class="micro" id="intercept-detail"></p>
+          <p class="micro">Display values are rounded; calculations use the full stored precision. All four inputs are required here, so this interface does not perform median imputation.</p>
+        </details>
+      </section>
+      <section class="card" aria-labelledby="usage-heading">
+        <h2 id="usage-heading">Use and provenance</h2>
+        <ol>
+          <li>Obtain the four features with the repository's documented extraction workflow. It uses retained, hole-filled envelopes and Crofton perimeter measurements.</li>
+          <li>Enter the raw values and calculate. Inflammation is assessed separately in the study; it is not an input to this four-feature classifier.</li>
+          <li>Inspect each contribution and save the JSON calculation. No measurements are uploaded or stored by this page.</li>
+        </ol>
+        <p><strong>Study context:</strong> final refit on 200 annotated sections: 140 BCC and 60 SCC. The 178 linkage clusters do not establish 178 unique patients. External and clinical validation remain future work.</p>
+        <p class="micro">Source data: Thomas et al., <a href="https://doi.org/10.1016/j.dib.2021.107587" target="_blank" rel="noopener noreferrer">Data in Brief 2021</a>. Related interpretable BCC/SCC work: Thomas et al., <a href="https://doi.org/10.1016/j.media.2020.101915" target="_blank" rel="noopener noreferrer">Medical Image Analysis 2021</a>.</p>
+      </section>
+    </div>
+    <footer class="foot">
+      <p><strong>Dr Sayandeep K. Das</strong> · Department of Pathology, BLDE (Deemed to be University), Vijayapura<br>Model: <code>BCC_SCC_manual_architecture_M1_20261031</code><br>This single HTML file works offline. External documentation links require internet access.</p>
+      <p><a href="https://github.com/namelessness97/RANDOM-PATHO-CODES/tree/main/bcc-scc-architecture-model" target="_blank" rel="noopener noreferrer">Open implementation ↗</a></p>
+    </footer>
+  </main>
+  <script id="model-engine">
+  (function (root) {
+    "use strict";
+    const MODEL = Object.freeze({
+      model_id: "BCC_SCC_manual_architecture_M1_20261031",
+      source_model_sha256: "29c63e6a87d15f879da238833d5a24e6aa89efb0dc75677ad9ad4ef4bace9be1",
+      feature_names: Object.freeze(["log_area", "log_global_circularity", "log_qshape", "fragmentation"]),
+      raw_feature_names: Object.freeze(["envelope_area_mm2", "global_circularity", "qshape", "fragmentation"]),
+      feature_means: Object.freeze([0.1903997036581417, -2.134478367798833, 0.5380002237366166, 0.32310850489409865]),
+      feature_scales: Object.freeze([1.4075148440940086, 0.7529894514509278, 0.29699005876725426, 0.27870819040791905]),
+      coefficients: Object.freeze([1.634518526687864, 2.1124148568313186, 2.638126713921897, 1.0726434724988203]),
+      intercept: -2.2411277937424203,
+      training_input_domain: "manual_annotation",
+      training_mpp_um: 3.35
+    });
+    function finiteNumber(value, name) {
+      if (typeof value === "boolean" || value === null || value === undefined ||
+          (typeof value !== "number" && typeof value !== "string") ||
+          (typeof value === "string" && value.trim() === "")) {
+        throw new Error(name + ": provide a finite number.");
+      }
+      const parsed = Number(value);
+      if (!Number.isFinite(parsed)) throw new Error(name + ": provide a finite number.");
+      return parsed;
+    }
+    function sigmoid(value) {
+      if (!Number.isFinite(value)) throw new Error("The linear predictor must be finite.");
+      if (value >= 0) {
+        const z = Math.exp(-value);
+        return 1 / (1 + z);
+      }
+      const z = Math.exp(value);
+      return z / (1 + z);
+    }
+    function scoreFeatures(measurements, options) {
+      options = options || {};
+      if (!measurements || typeof measurements !== "object" || Array.isArray(measurements)) {
+        throw new Error("Provide the four raw feature measurements.");
+      }
+      const domain = options.input_domain === undefined ? MODEL.training_input_domain : options.input_domain;
+      const mpp = options.mpp_um === undefined ? MODEL.training_mpp_um : finiteNumber(options.mpp_um, "mpp_um");
+      if (domain !== "manual_annotation") throw new Error("The fitted model accepts manual_annotation inputs only.");
+      if (mpp <= 0 || Math.abs(mpp - MODEL.training_mpp_um) > 1e-8) {
+        throw new Error("The fitted model requires measurements at 3.35 µm per pixel.");
+      }
+      if (Object.prototype.hasOwnProperty.call(measurements, "retained_component_count")) {
+        const count = finiteNumber(measurements.retained_component_count, "retained_component_count");
+        if (!Number.isInteger(count) || count < 1) {
+          throw new Error("At least one evaluable retained tumour envelope is required.");
+        }
+      }
+      const raw = {};
+      MODEL.raw_feature_names.forEach(function (name, i) {
+        const value = finiteNumber(measurements[name], name);
+        if (i < 3 && value <= 0) throw new Error(name + " must be greater than zero.");
+        if (i === 3 && (value < 0 || value > 1)) throw new Error("fragmentation must be between zero and one.");
+        raw[name] = value;
+      });
+      let eta = MODEL.intercept;
+      const contributions = MODEL.feature_names.map(function (feature, i) {
+        const transformed = i < 3 ? Math.log(raw[MODEL.raw_feature_names[i]]) : raw.fragmentation;
+        const standardised = (transformed - MODEL.feature_means[i]) / MODEL.feature_scales[i];
+        const contribution = standardised * MODEL.coefficients[i];
+        eta += contribution;
+        return {
+          feature: feature,
+          transformed_value: transformed,
+          value_after_imputation: transformed,
+          training_mean: MODEL.feature_means[i],
+          training_scale: MODEL.feature_scales[i],
+          standardised_value: standardised,
+          coefficient: MODEL.coefficients[i],
+          contribution_to_SCC_log_odds: contribution,
+          imputed: false
+        };
+      });
+      const probability = sigmoid(eta);
+      return {
+        model_id: MODEL.model_id,
+        source_model_sha256: MODEL.source_model_sha256,
+        task: "conditional BCC-versus-SCC section classification from manual annotations",
+        calculation_scope: "four_feature_arithmetic_only",
+        evaluable_tumour_envelope_assumed_from_positive_area: true,
+        input_domain: domain,
+        physical_scale_um_per_pixel: mpp,
+        raw_features: raw,
+        score_status: "computed_research_score",
+        p_SCC_conditional: probability,
+        p_BCC_conditional: 1 - probability,
+        research_class_at_fixed_0_5: probability >= 0.5 ? "SCC" : "BCC",
+        research_threshold: 0.5,
+        linear_predictor_log_odds: eta,
+        intercept_log_odds: MODEL.intercept,
+        feature_contributions: contributions,
+        source_mask_quality_assessed: false,
+        input_in_fitting_dataset_assessed: false,
+        model_output_is_not_a_clinical_diagnosis: true,
+        model_probabilities_are_not_validated_clinical_risk_estimates: true,
+        raw_image_AI_performance_established: false,
+        all_data_refit_not_out_of_fold_prediction: true,
+        review_required: true,
+        review_policy_note: "Research output requires pathology review. The calculator does not assess masks, extraction quality or input provenance.",
+        feature_contribution_note: "Signed additive log-odds terms relative to training centring; correlated descriptors prevent causal interpretation."
+      };
+    }
+    const EXAMPLES = Object.freeze({
+      compact: Object.freeze({
+        label: "Synthetic: compact single envelope",
+        features: Object.freeze({envelope_area_mm2: 0.5, global_circularity: 1 / (1.1 * 1.1), qshape: 1.1, fragmentation: 0})
+      }),
+      irregular: Object.freeze({
+        label: "Synthetic: irregular single envelope",
+        features: Object.freeze({envelope_area_mm2: 6, global_circularity: 1 / (2.6 * 2.6), qshape: 2.6, fragmentation: 0})
+      }),
+      distributed: Object.freeze({
+        label: "Synthetic: three equal envelopes",
+        features: Object.freeze({envelope_area_mm2: 3, global_circularity: 1 / (3 * 1.8 * 1.8), qshape: 1.8, fragmentation: 2 / 3})
+      })
+    });
+    const api = Object.freeze({MODEL: MODEL, EXAMPLES: EXAMPLES, scoreFeatures: scoreFeatures, sigmoid: sigmoid});
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+    root.ArchitectureModel = api;
+  })(typeof globalThis !== "undefined" ? globalThis : this);
+  </script>
+  <script id="calculator-ui">
+  (function () {
+    "use strict";
+    const engine = window.ArchitectureModel;
+    const form = document.getElementById("feature-form");
+    const fields = engine.MODEL.raw_feature_names;
+    const labels = ["Envelope area · ln(A)", "Global circularity · ln(Cg)", "Contour ratio · ln(Q)", "Fragmentation · F₁"];
+    const errorBox = document.getElementById("input-error");
+    const result = document.getElementById("computed-result");
+    const empty = document.getElementById("empty-result");
+    const download = document.getElementById("download-button");
+    const announcement = document.getElementById("result-announcement");
+    let currentResult = null;
+    let sourceLabel = "User-entered features";
+    function signed(value) { return (value >= 0 ? "+" : "−") + Math.abs(value).toFixed(4); }
+    function clearError() {
+      errorBox.hidden = true;
+      errorBox.textContent = "";
+      fields.forEach(function (name) { document.getElementById(name).removeAttribute("aria-invalid"); });
+    }
+    function invalidateResult() {
+      currentResult = null; download.disabled = true; result.hidden = true; empty.hidden = false;
+      announcement.textContent = "Inputs changed. Calculate to show a new research score.";
+    }
+    function showContribution(name, value, largest) {
+      const row = document.createElement("tr");
+      const label = document.createElement("td"); label.textContent = name; label.className = "term-name";
+      const graphicCell = document.createElement("td");
+      const bar = document.createElement("div"); bar.className = "term-bar"; bar.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("span"); fill.className = "term-fill" + (value < 0 ? " negative" : "");
+      const width = Math.abs(value) / largest * 50;
+      fill.style.width = width + "%";
+      fill.style.left = (value < 0 ? 50 - width : 50) + "%";
+      bar.appendChild(fill); graphicCell.appendChild(bar);
+      const number = document.createElement("td"); number.textContent = signed(value);
+      row.appendChild(label); row.appendChild(graphicCell); row.appendChild(number);
+      document.getElementById("contribution-rows").appendChild(row);
+    }
+    function calculate() {
+      clearError();
+      const measurements = {};
+      let badField = null;
+      for (let i = 0; i < fields.length; i++) {
+        const field = document.getElementById(fields[i]);
+        if (field.value.trim() === "" || !Number.isFinite(field.valueAsNumber) ||
+            (i < 3 && field.valueAsNumber <= 0) ||
+            (i === 3 && (field.valueAsNumber < 0 || field.valueAsNumber > 1))) {
+          field.setAttribute("aria-invalid", "true");
+          if (!badField) badField = field;
+        }
+        measurements[fields[i]] = field.value;
+      }
+      if (badField) {
+        invalidateResult();
+        errorBox.textContent = "Enter finite positive values for area, circularity and Q, and a fragmentation fraction from 0 to 1.";
+        errorBox.hidden = false; badField.focus(); return;
+      }
+      try {
+        const out = engine.scoreFeatures(measurements);
+        out.input_description = sourceLabel;
+        currentResult = out;
+        document.getElementById("scc-percent").textContent = (out.p_SCC_conditional * 100).toFixed(2);
+        document.getElementById("bcc-complement").textContent = "p(BCC): " + (out.p_BCC_conditional * 100).toFixed(2) + "%";
+        document.getElementById("score-meter").style.width = (out.p_SCC_conditional * 100) + "%";
+        document.getElementById("research-side").textContent = "0.5 threshold: " + out.research_class_at_fixed_0_5 + "-side score";
+        document.getElementById("result-source").textContent = sourceLabel;
+        document.getElementById("total-logit").textContent = signed(out.linear_predictor_log_odds);
+        const terms = [out.intercept_log_odds].concat(out.feature_contributions.map(function (c) { return c.contribution_to_SCC_log_odds; }));
+        const largest = Math.max.apply(null, terms.map(Math.abs).concat([1]));
+        document.getElementById("contribution-rows").replaceChildren();
+        showContribution("Intercept", out.intercept_log_odds, largest);
+        out.feature_contributions.forEach(function (c, i) { showContribution(labels[i], c.contribution_to_SCC_log_odds, largest); });
+        empty.hidden = true; result.hidden = false; download.disabled = false;
+        announcement.textContent = "SCC research score " + (out.p_SCC_conditional * 100).toFixed(2) + " percent. " + sourceLabel + ".";
+      } catch (error) {
+        invalidateResult(); errorBox.textContent = error.message; errorBox.hidden = false;
+      }
+    }
+    form.addEventListener("submit", function (event) { event.preventDefault(); calculate(); });
+    form.addEventListener("input", function () { sourceLabel = "User-entered features"; clearError(); invalidateResult(); });
+    document.getElementById("clear-button").addEventListener("click", function () {
+      form.reset(); sourceLabel = "User-entered features"; clearError(); invalidateResult();
+      document.getElementById(fields[0]).focus();
+    });
+    document.querySelectorAll("[data-example]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const example = engine.EXAMPLES[button.dataset.example];
+        fields.forEach(function (name) { document.getElementById(name).value = String(example.features[name]); });
+        sourceLabel = example.label; calculate();
+      });
+    });
+    download.addEventListener("click", function () {
+      if (!currentResult) return;
+      const exportResult = Object.assign({}, currentResult, {exported_at_utc: new Date().toISOString()});
+      const blob = new Blob([JSON.stringify(exportResult, null, 2) + "\n"], {type: "application/json"});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a"); link.href = url; link.download = "bcc_scc_architecture_research_score.json";
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+    const params = document.getElementById("parameter-rows");
+    engine.MODEL.feature_names.forEach(function (name, i) {
+      const row = document.createElement("tr");
+      const values = [name, engine.MODEL.feature_means[i].toFixed(6), engine.MODEL.feature_scales[i].toFixed(6), engine.MODEL.coefficients[i].toFixed(6)];
+      values.forEach(function (value) { const td = document.createElement("td"); td.textContent = value; row.appendChild(td); });
+      params.appendChild(row);
+    });
+    document.getElementById("intercept-detail").textContent = "Intercept β₀ = " + engine.MODEL.intercept.toFixed(12) + ".";
+  })();
+  </script>
+</body>
+</html>
+

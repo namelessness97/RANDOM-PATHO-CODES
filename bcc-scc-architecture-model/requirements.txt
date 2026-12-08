@@ -1,0 +1,2 @@
+# Run from this repository's root, using Python 3.12.
+.[mask]

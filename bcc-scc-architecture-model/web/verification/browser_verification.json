@@ -1,0 +1,8 @@
+{
+  "status": "not_executed",
+  "reason": "The environment has Playwright and a Chromium launcher but no working Chromium browser binary.",
+  "available_check_script": "web/verify_browser.py",
+  "inline_javascript_parse_check": "passed",
+  "arithmetic_verification": "See arithmetic_verification.json and node --test web/test_model.cjs.",
+  "note": "No browser rendering, UI interaction, download or mobile-layout pass is claimed by this record."
+}

@@ -1,0 +1,38 @@
+{
+  "release": "1.0.0",
+  "verification_date": "2026-12-08",
+  "kind": "software parity; not clinical or independent diagnostic validation",
+  "source_feature_rows": 200,
+  "source_feature_scorer_max_absolute_probability_difference": 0.0,
+  "source_feature_complete_model_result_equality": true,
+  "archived_mask_reports_compared": 2,
+  "archived_mask_measurement_exact_equality": true,
+  "archived_mask_complete_model_result_equality": true,
+  "archived_mask_max_absolute_probability_difference": 0.0,
+  "frozen_model_json_equal": true,
+  "extractor_function_ASTs_equal": [
+    "crofton4",
+    "decode",
+    "external_band",
+    "extract_maps",
+    "field_summary",
+    "geometry",
+    "grid_sums",
+    "sha256"
+  ],
+  "source_feature_csv_sha256": "70e8fdd90b425b188d355100817487fc3908d285548dbcec6622991359c835eb",
+  "original_images_or_per_section_rows_redistributed": false,
+  "tested_runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0"
+  },
+  "public_synthetic_tests_passed": 20,
+  "public_synthetic_tests_failed": 0,
+  "wheel_build_succeeded": true,
+  "wheel_installed_separately_and_mask_cli_verified": true,
+  "installed_wheel_report_exactly_matches_fixture": true,
+  "self_contained_html_report_smoke_test_passed": true,
+  "private_absolute_path_and_obvious_credential_pattern_scan": "no matches in publishable source/docs"
+}

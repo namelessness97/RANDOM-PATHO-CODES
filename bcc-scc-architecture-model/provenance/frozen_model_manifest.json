@@ -1,0 +1,29 @@
+{
+  "release": "1.0.0",
+  "date": "2026-12-08",
+  "files": {
+    "src/dermpath_architecture/architecture_model.py": {
+      "sha256": "28fd90aa211970882ca77995187ddd6a0cddea486bc0db1e03ada6fabc601f75",
+      "relation": "byte-identical to archived study implementation"
+    },
+    "src/dermpath_architecture/model/architecture_model_M1.json": {
+      "sha256": "29c63e6a87d15f879da238833d5a24e6aa89efb0dc75677ad9ad4ef4bace9be1",
+      "relation": "byte-identical to archived study implementation"
+    },
+    "src/dermpath_architecture/source_extractor.py": {
+      "sha256": "eb9cec06aee1c47643a31c5728b988d960dd4721d1e1c1c8494b9e7e8e082fc4",
+      "relation": "measurement function ASTs identical; unused cohort CLI/imports removed",
+      "verified_function_names": [
+        "sha256",
+        "crofton4",
+        "decode",
+        "geometry",
+        "external_band",
+        "grid_sums",
+        "field_summary",
+        "extract_maps"
+      ],
+      "archived_source_sha256": "b6a47e79ea429330318a3bb2bf0ebee79e64e44d6c9330fb4830fc9885f8dd79"
+    }
+  }
+}

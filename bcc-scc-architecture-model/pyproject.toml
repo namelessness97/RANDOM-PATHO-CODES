@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dermpath-architecture-model"
+version = "1.0.0"
+description = "Interpretable BCC/SCC architecture scoring and separate inflammatory assessment from manual annotations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Sayandeep K. Das"}]
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps."
+]
+
+[project.urls]
+Repository = "https://github.com/namelessness97/RANDOM-PATHO-CODES/tree/main/bcc-scc-architecture-model"
+
+[project.optional-dependencies]
+mask = ["numpy==2.3.5", "scipy==1.17.0", "Pillow>=12.3,<14"]
+
+[project.scripts]
+dermpath-model = "dermpath_architecture.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dermpath_architecture = ["model/*.json"]
